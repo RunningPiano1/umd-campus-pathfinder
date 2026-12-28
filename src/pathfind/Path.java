@@ -17,6 +17,8 @@ public class Path {
 	
 	@Override
 	public String toString() {
-		return "Heading towards: " + target.getName() + "\n" + "(" + walkingMin + " min)";
+		StringBuffer sb = new StringBuffer();
+		sb.append("Heading towards: ").append(target.getName()).append("\n").append("(").append(walkingMin).append(" min)");
+		return sb.toString();
 	}
 }

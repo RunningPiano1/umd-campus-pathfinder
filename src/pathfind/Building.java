@@ -21,7 +21,9 @@ public class Building {
 	
 	@Override
 	public String toString() {
-		return name + "\n" + address + "\n" + coordinates + "\n" + description + "\n";
+		StringBuffer sb = new StringBuffer();
+		sb.append(name).append("\n").append(address).append("\n").append(coordinates).append("\n").append(description).append("\n");
+		return sb.toString();
 	}
 	
 }

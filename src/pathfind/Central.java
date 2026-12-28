@@ -32,7 +32,7 @@ public class Central {
 		}
 		StringBuffer sb = new StringBuffer();
 		for (Path p : adjacentList.get(building)) {
-			sb.append(p.getTarget()).append("===========\n===========\n");
+			sb.append(p.getTarget()).append("\n=========================\n=========================\n\n");
 		}
 		
 		return sb.toString();
@@ -50,7 +50,6 @@ public class Central {
         c.addPath("Stamp", "McKeldin", 3); 
         c.addPath("Iribe", "McKeldin", 8);
         System.out.println(c.allNeighbors("Iribe"));
-		
 	}
 
 }
