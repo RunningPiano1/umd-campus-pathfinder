@@ -11,7 +11,7 @@ public class Path {
 		this.walkingMin = walkingMin;
 	}
 	
-	private Building getTarget() {
+	public Building getTarget() {
 		return target;
 	}
 	

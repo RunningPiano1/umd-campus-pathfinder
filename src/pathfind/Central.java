@@ -27,10 +27,15 @@ public class Central {
 	
 	public String allNeighbors(String buildingName) {
 		Building building = buildings.get(buildingName);
-		if (building != null) {
-			
+		if (building == null) {
+			return "Building does not exist";
+		}
+		StringBuffer sb = new StringBuffer();
+		for (Path p : adjacentList.get(building)) {
+			sb.append(p.getTarget()).append("===========\n===========\n");
 		}
 		
+		return sb.toString();
 	}
 	
 	public static void main(String[] args) {
@@ -44,6 +49,7 @@ public class Central {
 		c.addPath("Iribe", "Stamp", 4);    
         c.addPath("Stamp", "McKeldin", 3); 
         c.addPath("Iribe", "McKeldin", 8);
+        System.out.println(c.allNeighbors("Iribe"));
 		
 	}
 
