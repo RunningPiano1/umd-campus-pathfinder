@@ -2,8 +2,13 @@ package pathfind;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.Queue;
+import java.util.Set;
 
 public class Central {
 
@@ -30,12 +35,60 @@ public class Central {
 		if (building == null) {
 			return "Building does not exist";
 		}
+		
+		List<Path> neighbors = adjacentList.get(building);
+		if (neighbors == null || neighbors.isEmpty()) {
+			return "No neighbors found";
+		}
+		
 		StringBuffer sb = new StringBuffer();
 		for (Path p : adjacentList.get(building)) {
 			sb.append(p.getTarget()).append("\n=========================\n=========================\n\n");
 		}
 		
 		return sb.toString();
+	}
+	
+	public List<Building> doBFS(String buildingName) {
+	    if (buildingName == null) {
+	        throw new IllegalArgumentException("Building name cannot be null");
+	    }
+
+	    Building start = buildings.get(buildingName);
+	    List<Building> reachable = new ArrayList<>();
+	    if (start == null) {
+	        return reachable;
+	    }
+
+	    List<Path> startNeighbors = adjacentList.get(start);
+	    if (startNeighbors == null || startNeighbors.isEmpty()) {
+	        return reachable;
+	    }
+
+	    Queue<Building> discovered = new LinkedList<>();
+	    Set<Building> visited = new HashSet<>();
+
+	    discovered.add(start);
+	    visited.add(start);
+
+	    while (!discovered.isEmpty()) {
+	        Building curr = discovered.poll();
+	        reachable.add(curr);
+
+	        List<Path> neighbors = adjacentList.get(curr);
+	        if (neighbors == null) {
+	            continue;
+	        }
+
+	        for (Path p : neighbors) {
+	            Building target = p.getTarget();
+	            if (target != null && visited.add(target)) {
+	                discovered.add(target);
+	            }
+	        }
+	    }
+
+	    return reachable;
 	}
 	
 	public static void main(String[] args) {
