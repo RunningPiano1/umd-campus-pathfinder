@@ -1,6 +1,6 @@
 package pathfind;
 
-public class Building {
+public class Building implements Comparable<Building> {
 
 	
 	private String name;
@@ -24,6 +24,11 @@ public class Building {
 		StringBuffer sb = new StringBuffer();
 		sb.append(name).append("\n").append(address).append("\n").append(coordinates).append("\n").append(description).append("\n");
 		return sb.toString();
+	}
+
+	@Override
+	public int compareTo(Building b) {
+		return this.getName().compareTo(b.getName());
 	}
 	
 }

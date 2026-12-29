@@ -1,6 +1,9 @@
 package pathfind;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -9,6 +12,7 @@ import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
+
 
 public class Central {
 
@@ -30,6 +34,19 @@ public class Central {
 		}
 	}
 	
+	public String allBuildings() {
+		List<Building> sorted = new ArrayList<>(adjacentList.keySet());
+		Collections.sort(sorted);
+		
+		StringBuffer sb = new StringBuffer();
+		sb.append("All Buildings\n\n");
+		for (Building b : sorted) {
+			sb.append(b.toString()).append("\n=========================\n=========================\n\n");
+		}
+		
+		return sb.toString();
+	}
+	
 	public String allNeighbors(String buildingName) {
 		Building building = buildings.get(buildingName);
 		if (building == null) {
@@ -42,6 +59,7 @@ public class Central {
 		}
 		
 		StringBuffer sb = new StringBuffer();
+		sb.append(buildingName).append("'s ").append("neighbors\n\n");
 		for (Path p : adjacentList.get(building)) {
 			sb.append(p.getTarget()).append("\n=========================\n=========================\n\n");
 		}
@@ -49,32 +67,31 @@ public class Central {
 		return sb.toString();
 	}
 	
-	public List<Building> doBFS(String buildingName) {
+	public Set<Building> doBFS(String buildingName) {
 	    if (buildingName == null) {
 	        throw new IllegalArgumentException("Building name cannot be null");
 	    }
 
 	    Building start = buildings.get(buildingName);
-	    List<Building> reachable = new ArrayList<>();
-	    if (start == null) {
-	        return reachable;
-	    }
-
-	    List<Path> startNeighbors = adjacentList.get(start);
-	    if (startNeighbors == null || startNeighbors.isEmpty()) {
-	        return reachable;
-	    }
-
 	    Queue<Building> discovered = new LinkedList<>();
 	    Set<Building> visited = new HashSet<>();
-
+	    if (start == null) {
+	        return visited;
+	    }
+	     
+	    List<Path> startNeighbors = adjacentList.get(start);
+	    if (startNeighbors == null || startNeighbors.isEmpty()) {
+	        return visited;
+	    }
+	    
 	    discovered.add(start);
-	    visited.add(start);
 
 	    while (!discovered.isEmpty()) {
 	        Building curr = discovered.poll();
-	        reachable.add(curr);
-
+	        if (curr == null || !visited.add(curr)) {
+	        		continue;
+	        }
+	        
 	        List<Path> neighbors = adjacentList.get(curr);
 	        if (neighbors == null) {
 	            continue;
@@ -82,13 +99,55 @@ public class Central {
 
 	        for (Path p : neighbors) {
 	            Building target = p.getTarget();
-	            if (target != null && visited.add(target)) {
+	            if (target != null && !visited.contains(target)) {
 	                discovered.add(target);
 	            }
 	        }
 	    }
 
-	    return reachable;
+	    return visited;
+	}
+	
+	public Set<Building> doDFS(String buildingName) {
+		if (buildingName == null) {
+	        throw new IllegalArgumentException("Building name cannot be null");
+	    }
+		
+		Building start = buildings.get(buildingName);
+		Deque<Building> discovered = new ArrayDeque<>();
+		Set<Building> visited = new HashSet<>();
+		
+		if (start == null) {
+			return visited;
+		}
+		
+		List<Path> startNeighbors = adjacentList.get(start);
+		if (startNeighbors == null || startNeighbors.isEmpty()) {
+			return visited;
+		}
+		
+		discovered.add(start);
+		
+		while (!discovered.isEmpty()) {
+			Building curr = discovered.pop();
+			if (curr == null || !visited.add(curr)) {
+				continue;
+			}
+			
+			List<Path> neighbors = adjacentList.get(curr);
+			if (neighbors == null) {
+	            continue;
+	        }
+			
+			for (Path p : neighbors) {
+				Building target = p.getTarget();
+				if (target != null && !visited.contains(target)) {
+					discovered.add(target);
+				}
+			}
+		}
+		
+		return visited;
 	}
 	
 	public static void main(String[] args) {
@@ -102,7 +161,7 @@ public class Central {
 		c.addPath("Iribe", "Stamp", 4);    
         c.addPath("Stamp", "McKeldin", 3); 
         c.addPath("Iribe", "McKeldin", 8);
-        System.out.println(c.allNeighbors("Iribe"));
+        System.out.println(c.allBuildings());
 	}
 
 }
